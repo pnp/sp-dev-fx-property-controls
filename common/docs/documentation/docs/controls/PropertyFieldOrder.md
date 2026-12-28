@@ -109,14 +109,14 @@ The `PropertyFieldOrder` control can be configured with the following properties
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | label | string | yes | Property field label displayed on top. |
-| items | Array<any> | yes | An array of values to reorder. |
+| items | Array&lt;any> | yes | An array of values to reorder. |
 | textProperty | string | no | The property to use for display, when undefined, the toString() method of the object is used (ignored when the onRenderItem function is specified) |
 | maxHeight | number | no | The maximum height for the items in px (when not set, the control expands as necessary) |
 | disabled | boolean | no | Specify if the control needs to be disabled. |
 | disableDragAndDrop | boolean | no | When true, drag and drop reordering is disabled (defaults to false) |
 | removeArrows | boolean | no | When true, arrow buttons are not displayed (defaults to false) |
-| moveUpIconName | string | no | The name of the UI Fabric Font Icon to use for the move up button (defaults to ChevronUpSmall) |
-| moveDownIconName | string | no | The name of the UI Fabric Font Icon to use for the move down button (defaults to ChevronDownSmall) |
+| moveUpIconName | string | no | The name of the Fluent UI icon to use for the move up button (defaults to ChevronUpSmall) |
+| moveDownIconName | string | no | The name of the Fluent UI icon to use for the move down button (defaults to ChevronDownSmall) |
 | onRenderItem | function | no | Optional callback to provide custom rendering of the item (default is simple text based on either item or the property identified in the textProperty) |
 | properties | any | yes | Parent web part properties, this object is use to update the property value.  |
 | onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the date gets changed. |

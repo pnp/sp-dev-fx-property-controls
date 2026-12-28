@@ -33,7 +33,10 @@ export interface IPropertyControlsTestWebPartProps {
 ```TypeScript
 PropertyPanePropertyEditor({
   webpart: this,
-  key: 'propertyEditor'
+  key: 'propertyEditor',
+  onPropertiesImported: (importedProperties) => {
+    console.log('Imported properties', importedProperties);
+  }
 })    
 ```
 
@@ -44,6 +47,8 @@ The `PropertyEditor` control has the following properties:
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | webpart | BaseClientSideWebPart | yes | The webpart, which is in principle the current webpart, of which you want to be able to edit the properties from |
+| key | string | yes | An unique key that indicates the identity of this control. |
+| onPropertiesImported | (importedProperties: Record&lt;string, any>) => void \| Promise&lt;void> | no | Callback invoked after the properties are imported and before the web part is rendered again. |
 
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyPanePropertyEditor)

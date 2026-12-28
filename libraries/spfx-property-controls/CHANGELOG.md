@@ -4,10 +4,20 @@
 
 ### Enhancements
 
-- Merge the latest v3 development changes into v4, retaining SPFx 1.23.2 and React 17.
-- Split the controls npm library and private SPFx test app into separate Rush packages.
-- Declare SPFx, React, ReactDOM and React typings as library peer dependencies.
-- SharePoint Framework v1.24.1 and React 18 support
+- SharePoint Framework v1.24.1 support (Breaking change) [#683](https://github.com/pnp/sp-dev-fx-property-controls/pull/683)
+- React 18 support (Breaking change) [#675](https://github.com/pnp/sp-dev-fx-property-controls/issues/675)
+- SharePoint Framework, React, ReactDOM and React typings are peer dependencies (Breaking change) [#682](https://github.com/pnp/sp-dev-fx-property-controls/pull/682)
+- Node.js 24 and 26 support [#685](https://github.com/pnp/sp-dev-fx-property-controls/pull/685)
+- Repository: split into the controls library and a private SPFx test app managed with Rush [#682](https://github.com/pnp/sp-dev-fx-property-controls/pull/682)
+- Documentation: new v3 to v4 migration guide and updated contribution guides
+
+### Fixes
+
+- Documentation: fixed properties, types and samples of the controls that didn't match the code
+
+### Contributors
+
+Special thanks to our contributors (in alphabetical order): [mandu-dev](https://github.com/mandu-dev), [Shirish Mawande](https://github.com/shirishmawande).
 
 ## 3.25.0
 

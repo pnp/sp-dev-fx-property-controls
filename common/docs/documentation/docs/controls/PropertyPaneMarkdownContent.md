@@ -207,18 +207,19 @@ The `PropertyPaneMarkdownContent` control has the following properties:
 | ---- | ---- | ---- | ---- |
 | markdown | string | yes | Markdown content you wish to display in the property pane |
 | key | string | yes | A unique identifier for the property pane control |
-| options | IMarkdownProps | no | Optional settings to control how Markdown content is rendered |
+| label | string | no | Text or HTML displayed above the Markdown content |
+| options | MarkdownOptions | no | Optional settings to control how Markdown content is rendered. The type comes from `markdown-to-jsx`. |
 
-### IMarkdownProps
+### MarkdownOptions
 
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| disableParsingRawHTML | Boolean | no | `true` disables parsing of raw HTML elements within Markdown.
-| forceBlock | Boolean | no | `true` forces rendering all input strings as blocks.  |
-| forceInline | Boolean | no | `true` forces rendering all input strings as inline elements. |
-| namedCodesToUnicode | object[] | no | An array of objects to override named HTML codes to their unicode equivalents. |
-| overrides | object[] | no | An array of HTML elements to override during rendering. |
+| disableParsingRawHTML | boolean | no | `true` disables parsing of raw HTML elements within Markdown. |
+| forceBlock | boolean | no | `true` forces rendering all input strings as blocks.  |
+| forceInline | boolean | no | `true` forces rendering all input strings as inline elements. |
+| namedCodesToUnicode | object | no | An object that maps additional named HTML codes to their unicode equivalents. |
+| overrides | object | no | An object that maps HTML elements or components to their overrides. |
 
 This control uses the [markdown-to-jsx](https://github.com/probablyup/markdown-to-jsx) component to render safe HTML. For more information and advanced settings, please refer to [the markdown-to-jsx documentation](https://github.com/probablyup/markdown-to-jsx/blob/master/README.md)
 

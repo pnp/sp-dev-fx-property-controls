@@ -55,11 +55,11 @@ The `PropertyFieldColorPicker` control can be configured with the following prop
 | disabled | boolean | no | Specify if the control needs to be disabled. |
 | debounce | number | no | Specify delay after which control value will be set. |
 | isHidden | boolean | no | Specify if the control needs to be hidden. |
-| selectedColor | string or IColor | no | The CSS-compatible string or an IColor object to describe the initial color |
+| selectedColor | string \| IColor | no | The CSS-compatible string or an IColor object to describe the initial color |
 | alphaSliderHidden | boolean | no | When true, the alpha slider control is hidden |
 | showPreview | boolean | no | Whether to show color preview box. |
 | style | PropertyFieldColorPickerStyle | no | Determines how the control is displayed (defaults to inline) |
-| iconName | string | no | The name of the UI Fabric Font Icon to use for Inline display (defaults to Color) |
+| iconName | string | no | The name of the Fluent UI icon to use for Inline display (defaults to Color) |
 | valueAsObject | boolean | no | When true, the property is returned as an IColor object. When false (default), the property is returned as a CSS-compatible string |
 | properties | any | yes | Parent web part properties, this object is use to update the property value.  |
 | onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the date gets changed. |

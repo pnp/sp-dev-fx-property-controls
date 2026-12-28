@@ -33,13 +33,13 @@ This control generates a team picker that can be used in the property pane of yo
 3. Import the following modules to your component:
 
 ```TypeScript
-import { PropertyFieldSitePicker } from '@pnp/spfx-property-controls/lib/PropertyFieldSitePicker';
+import { PropertyFieldTeamPicker } from '@pnp/spfx-property-controls/lib/PropertyFieldTeamPicker';
 ```
 
 4. Create a new property for your web part, for example:
 
 ```TypeScript
-import { IPropertyFieldTeam } from '../../PropertyFieldTeamPicker';
+import { IPropertyFieldTeam } from '@pnp/spfx-property-controls/lib/PropertyFieldTeamPicker';
 
 export interface IPropertyControlsTestWebPartProps {
   teams: IPropertyFieldTeam[];

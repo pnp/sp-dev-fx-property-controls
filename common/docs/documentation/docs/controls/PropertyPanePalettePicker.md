@@ -69,7 +69,7 @@ The `PropertyPanePalettePickerField` control can be configured with the followin
 | key | string | yes | An unique key that indicates the identity of this control. |
 | label | string | yes | Property field label displayed on top. |
 | selectedPalette | string | yes | The name of the currently selected palette. |
-| palettes | Record<string, string[]> | yes | The collection of palettes to display. Keys are palette names, values are arrays of color hex strings. |
+| palettes | Record&lt;string, string[]> | yes | The collection of palettes to display. Keys are palette names, values are arrays of color hex strings. |
 | onPropertyChange | function | yes | Callback function triggered when a palette is selected. Receives the property path and the new palette name. |
 | onSelectedPalette | function | no | Callback function that returns the selected palette as a `Record<string, string[]>` object. |
 | disabled | boolean | no | Specify if the control needs to be disabled. |

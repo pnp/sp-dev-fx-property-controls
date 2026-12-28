@@ -18,18 +18,15 @@ import { PropertyFieldButton} from '@pnp/spfx-property-controls/lib/PropertyFiel
 - Add the custom property control to the `groupFields` of the web part property pane configuration:
 
 ```TypeScript
- PropertyFieldButton("", {
-      text={"Button"}
-      key={"buttonID"}
-      disabled={false}
-      className={className}
-      styles={styles}
-      onClick={()=>{alert("Button Clicked")}}
-      iconProps={iconProps}
-      isPrimary={true}
-      isVIsible={true}
-
-  })
+PropertyFieldButton('', {
+  key: 'buttonId',
+  text: 'Button',
+  disabled: false,
+  isPrimary: true,
+  isVisible: true,
+  iconProps: { iconName: 'Add' },
+  onClick: () => { alert('Button Clicked'); }
+})
 ```
 
 ## Implementation
@@ -40,12 +37,12 @@ The `PropertyFieldButton` control can be configured with the following propertie
 | --------- | -------------- | -------- | ---------------------------------------------------------- |
 | key       | string         | yes      | An unique key that indicates the identity of this control. |
 | styles    | IButtonStyles  | no       | styles object                                              |
-| classname | string         | no       | css ClassName                                              |
+| className | string         | no       | css ClassName                                              |
 | isVisible | boolean        | yes      | Indicate if button is visible                              |
 | text      | string         | no       | text of button                                             |
-| isPrimary | boolean        | yes      | indicate Button is a primary button                        |
-| iconProps | IIconProps     | no       | text of button                                             |
-| disable   | boolean        | no       | Disable control                                            |
+| isPrimary | boolean        | no       | indicate Button is a primary button                        |
+| iconProps | IIconProps     | no       | Icon to render in the button                               |
+| disabled  | boolean        | no       | Disable control                                            |
 | onClick   | (e:any) =>void | yes      | Onclick function                                           |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyFieldButton)

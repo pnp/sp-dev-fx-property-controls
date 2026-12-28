@@ -13,7 +13,7 @@ This control generates a Message Bar that will show messages  .
 
 ```TypeScript
 import { PropertyFieldMessage} from '@pnp/spfx-property-controls/lib/PropertyFieldMessage';
-import { MessageBarType } from 'office-ui-fabric-react/lib/MessageBar';
+import { MessageBarType } from '@fluentui/react/lib/MessageBar';
 ```
 
 - Add the custom property control to the `groupFields` of the web part property pane configuration:
@@ -40,7 +40,8 @@ The `PropertyFieldMessage` control can be configured with the following properti
 | text | string | yes | Message Text |
 | messageType | MessageBarType | yes | type of message  |
 | multiline | boolean | no | Indicate if message is multiline |
-| classname | string | no | css ClassName|
+| truncate | boolean | no | Indicate if the message text is truncated when it doesn't fit |
+| className | string | no | css ClassName |
 | isVisible | boolean | yes | Indicate if message is visible |
 
 

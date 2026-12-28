@@ -61,10 +61,11 @@ The `PropertyFieldDateTimePicker` control can be configured with the following p
 | ---- | ---- | ---- | ---- |
 | label | string | yes | Property field label displayed on top. |
 | disabled | boolean | no | Specify if the control needs to be disabled. |
-| initialDate | IDateTimeFieldValue | yes | Initial date and time value of the control. |
+| initialDate | IDateTimeFieldValue | no | Initial date and time value of the control. |
 | formatDate | function | no | Defines a formatDate function that can override the output value. |
 | dateConvention | DateConvention | no | Defines the date convention to use. By default this is set to date and time. |
 | timeConvention | TimeConvention | no | Defines the time convention to use. By default this is set to 24-hour clock convention. |
+| firstDayOfWeek | DayOfWeek | no | Defines the first day of the week in the calendar. `DayOfWeek` is exported by `@fluentui/react`. By default this is set to Sunday. |
 | onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the date gets changed. |
 | properties | any | yes | Parent web part properties, this object is use to update the property value.  |
 | key | string | yes | An unique key that indicates the identity of this control. |

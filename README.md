@@ -17,7 +17,7 @@ Please use following logic on submitting your questions or issues to right locat
 
 ## Contributing
 
-The v4 branch uses Rush to manage two packages:
+This repository uses Rush to manage two packages:
 
 - `libraries/spfx-property-controls`: the publishable `@pnp/spfx-property-controls` npm library.
 - `apps/property-controls-tests`: a private SPFx test web part that consumes the library through a workspace dependency.
@@ -38,7 +38,7 @@ imports are unchanged. Only the test app builds an `.sppkg`.
 After building the library, run `npm run start` in `apps/property-controls-tests`
 to serve the test web part. Documentation lives in `common/docs/documentation`.
 See the [development guide](common/docs/documentation/docs/guides/mpa.md)
-for dependency updates and local documentation.
+for dependency updates and local documentation. Submit pull requests to the `dev` branch.
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.microsoft.com.
 

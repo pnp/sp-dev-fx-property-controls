@@ -59,6 +59,7 @@ The `PropertyFieldChoiceGroupWithCallout` control uses the same implementation a
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
+| key | string | yes | An unique key that indicates the identity of this control. |
 | calloutContent | React.ReactNode | no | Callout content - any HTML |
 | calloutWidth | number | no | Custom width for callout including borders. If value is 0, no width is applied. |
 | calloutTrigger | CalloutTriggers | no | Event to show the callout |
@@ -68,8 +69,8 @@ Enum `CalloutTriggers`
 
 | Name | Description |
 | ---- | ---- |
-| Click | Shows the callout when you hover over the icon |
-| Hover | Shows the callout when you click on the icon |
+| Click | Shows the callout when you click on the icon |
+| Hover | Shows the callout when you hover over the icon |
 
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyFieldChoiceGroupWithCallout)

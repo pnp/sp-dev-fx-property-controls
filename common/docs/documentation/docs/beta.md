@@ -1,14 +1,14 @@
-# Testing out a beta release ![](https://img.shields.io/npm/v/@pnp/spfx-property-controls/beta4.svg)
+# Testing out a beta release ![](https://img.shields.io/npm/v/@pnp/spfx-property-controls/next.svg)
 
 All you need to do for testing out a beta release of `@pnp/spfx-property-controls` is to install the dependency as follows:
 
 ```
-npm install @pnp/spfx-property-controls@beta4 --save
+npm install @pnp/spfx-property-controls@next --save
 ```
 
 ## Beta control documentation
 
-The control documentation is only live for public releases, not for beta versions. The markdown files for v4 controls are available on the `v4-dev` branch: [beta documentation](https://github.com/pnp/sp-dev-fx-property-controls/tree/v4-dev/common/docs/documentation/docs/controls).
+The control documentation is only live for public releases, not for beta versions. The markdown files of all controls are available in the `dev` branch: [beta documentation](https://github.com/pnp/sp-dev-fx-property-controls/tree/dev/common/docs/documentation/docs/controls).
 
 ## Next Steps
 

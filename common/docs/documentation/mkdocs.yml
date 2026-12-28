@@ -7,6 +7,7 @@ nav:
     - Contributing: 'guides/contributing.md'
     - 'Minimal Path to Awesome': 'guides/mpa.md'
     - 'Submitting a PR': 'guides/submitting-pr.md'
+    - 'Migrate v3 to v4': 'guides/migrate-from-v3.md'
     - 'Migrate v1 to v2': 'guides/migrate-from-v1.md'
   - Controls:
     - PropertyFieldBrandFontPicker: 'controls/PropertyFieldBrandFontPicker.md'
@@ -15,6 +16,7 @@ nav:
     - PropertyFieldCollectionData: 'controls/PropertyFieldCollectionData.md'
     - PropertyFieldColorPicker: 'controls/PropertyFieldColorPicker.md'
     - PropertyFieldColumnPicker: 'controls/PropertyFieldColumnPicker.md'
+    - PropertyFieldContentTypePicker: 'controls/PropertyFieldContentTypePicker.md'
     - PropertyFieldDateTimePicker: 'controls/PropertyFieldDateTimePicker.md'
     - PropertyFieldEnterpriseTermPicker: 'controls/PropertyFieldEnterpriseTermPicker.md'
     - PropertyFieldFilePicker: 'controls/PropertyFieldFilePicker.md'
@@ -39,8 +41,8 @@ nav:
     - PropertyFieldTeamPicker: 'controls/PropertyFieldTeamPicker.md'
     - PropertyFieldTermPicker: 'controls/PropertyFieldTermPicker.md'
     - PropertyFieldViewPicker: 'controls/PropertyFieldViewPicker.md'
-    - PropertyFieldColumnPicker: 'controls/PropertyFieldColumnPicker.md'
     - PropertyPaneMarkdownContent: 'controls/PropertyPaneMarkdownContent.md'
+    - PropertyPanePalettePicker: 'controls/PropertyPanePalettePicker.md'
     - PropertyPanePropertyEditor: 'controls/PropertyPanePropertyEditor.md'
     - PropertyPaneWebPartInformation: 'controls/PropertyPaneWebPartInformation.md'    
   - 'Controls with callout':
@@ -82,4 +84,4 @@ extra:
     - type: 'link'
       link: 'https://aka.ms/sppnp'
 repo_url: https://github.com/pnp/sp-dev-fx-property-controls
-edit_uri: blob/v4-dev/common/docs/documentation/docs
+edit_uri: blob/master/common/docs/documentation/docs

@@ -46,15 +46,15 @@ The `PropertyFieldSearch` control can be configured with the following propertie
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | key | string | yes | An unique key that indicates the identity of this control. |
-| PlaceHolder | string | no | Property field PlaceHolder displayed on input. |
-| value | number | no | Value to be displayed in field. |
+| placeholder | string | no | Placeholder displayed in the input. |
+| value | string | yes | Value to be displayed in field. |
 | underlined | boolean | no | Indicate if control is render as underline|
 | styles | ISearchBoxStyles | no | Styles to apply |
 | className | string | no | Class Name |
 | onSearch | (value: string) => void | no | If set, this method is used to get the the input value when user press enter key|
 | onChange | (value: string) => void | no | If set, this method is used to get the the input value when it changed|
-| onClear | (ev: any) => void | no | If set, this method is fired when user click the clear (cross) on the input field|
-| onEscape | (ev: any) => void | no | If set, this method is fired when user press the escape key |
+| onClear | (ev?: any) => void | no | If set, this method is fired when user click the clear (cross) on the input field|
+| onEscape | (ev?: any) => void | no | If set, this method is fired when user press the escape key |
 
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyFieldSearch)

@@ -64,7 +64,7 @@ The `PropertyFieldNumber` control can be configured with the following propertie
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | key | string | yes | An unique key that indicates the identity of this control. |
-| label | string | yes | Property field label displayed on top. |
+| label | string | no | Property field label displayed on top. |
 | description | string | no | The number field input description. |
 | placeholder | string | no | Placeholder text to be displayed in the number field. |
 | value | number | no | Value to be displayed in the number field. |
@@ -73,7 +73,7 @@ The `PropertyFieldNumber` control can be configured with the following propertie
 | ariaLabel | string | no | The aria label for the number field. |
 | disabled | boolean | no | Specify if the control needs to be disabled. |
 | errorMessage | string | no | If set, this will be displayed as an error message. |
-| onGetErrorMessage | (value: number) => string | no | If set, this method is used to get the validation error message and determine whether the input value is valid or not. |
+| onGetErrorMessage | (value: number) => string \| Promise&lt;string> | no | If set, this method is used to get the validation error message and determine whether the input value is valid or not. |
 | deferredValidationTime | number | no | Number field will start to validate after users stop typing for `deferredValidationTime` milliseconds. |
 | precision | number | no | Precision to round the value to. If the precision is not defined the value is not rounded. |
 

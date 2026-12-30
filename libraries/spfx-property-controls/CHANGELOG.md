@@ -9,7 +9,7 @@
 - SharePoint Framework, React, ReactDOM and React typings are peer dependencies (Breaking change) [#682](https://github.com/pnp/sp-dev-fx-property-controls/pull/682)
 - Node.js 24 and 26 support [#685](https://github.com/pnp/sp-dev-fx-property-controls/pull/685)
 - Repository: split into the controls library and a private SPFx test app managed with Rush [#682](https://github.com/pnp/sp-dev-fx-property-controls/pull/682)
-- Documentation: new v3 to v4 migration guide and updated contribution guides
+- Documentation: new v3 to v4 migration guide, new `PropertyFieldEditableComboBox` page and updated contribution guides
 
 ### Fixes
 

@@ -74,6 +74,7 @@ The following controls are currently available:
 - [PropertyFieldColumnPicker](./controls/PropertyFieldColumnPicker) (Property pane list column picker)
 - [PropertyFieldContentTypePicker](./controls/PropertyFieldContentTypePicker) (Property pane content type picker)
 - [PropertyFieldDateTimePicker](./controls/PropertyFieldDateTimePicker) (Property pane date and time selector)
+- [PropertyFieldEditableComboBox](./controls/PropertyFieldEditableComboBox) (Property pane combo box that allows adding new options)
 - [PropertyFieldFilePicker](./controls/PropertyFieldFilePicker) (Property pane file picker)
 - [PropertyFieldFolderPicker](./controls/PropertyFieldFolderPicker) (Property pane folder picker)
 - [PropertyFieldGrid](./controls/PropertyFieldGrid) (Property pane Grid control)

@@ -95,7 +95,9 @@ The `PropertyFieldTermPicker` control can be configured with the following prope
 | resolveDelay | number | no | The delay time in ms before resolving suggestions, which is kicked off when input has been changed. e.g. if a second input change happens within the resolveDelay time, the timer will start over. Only until after the timer completes will onResolveSuggestions be called. Default is 500. |
 | anchorId | string | no | When using LimitByTermsetNameOrId, set the anchorid to a child term in the TermSet to be able to select terms from that level and below. |
 
-Interface `IPickerTerms`
+`IPickerTerms` is an array of `IPickerTerm` objects.
+
+Interface `IPickerTerm`
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
@@ -104,14 +106,15 @@ Interface `IPickerTerms`
 | path | string | yes | The path of the term |
 | termSet | string | yes | The Id of the parent term set of the term |
 | termSetName | string | no | The Name of the parent term set of the term |
+| termGroup | string | yes | The Id of the group of the parent term set |
 
 ## Differences between PropertyFieldEnterpriseTermPicker and PropertyFieldTermPicker
 
 `PropertyFieldEnterpriseTermPicker` is implemented to be used for "enterprise" Term Stores with large amount of groups, terms sets, and terms. It loads term sets and terms on demand - only at the moment when specified group or term set has been expanded in the Term Store Tree.
-To implement on-demand loading `PropertyFieldEnterpriseTermPicker` uses `@pnp/sp-taxonomy` module from `@pnp/pnpjs` library. It increases the size of a bundle when the control is used.
+To implement on-demand loading `PropertyFieldEnterpriseTermPicker` uses the SharePoint taxonomy REST API (`/_api/v2.1/termStore`), while `PropertyFieldTermPicker` uses the `ProcessQuery` endpoint. Neither control requires PnPjs.
 Additionally, `PropertyFieldEnterpriseTermPicker` allows to request labels for the terms in the picker.
 
-`PropertyFieldTermPicker` loads all the groups and term sets from the term service during the initial request. This approach fits most of the scenarios with small and medium number of objects in a term store. Besides that, `PropertyFieldTermPicker` does not use any additional libraries or modules to retrieve data from the taxonomy service which makes it much more lightweight option in comparison with `PropertyFieldEnterpriseTermPicker`. See [PropertyFieldTermPicker](./PropertyFieldTermPicker) for implementation details.
+`PropertyFieldTermPicker` loads all the groups and term sets from the term service during the initial request. This approach fits most of the scenarios with small and medium number of objects in a term store. See [PropertyFieldEnterpriseTermPicker](./PropertyFieldEnterpriseTermPicker.md) for implementation details.
 
 **We recommend to use `PropertyFieldTermPicker` control if you don't need on-demand loading or term labels**.
 

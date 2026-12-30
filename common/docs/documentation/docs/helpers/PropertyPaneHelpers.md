@@ -46,6 +46,6 @@ The `setSpinner` method allows you to set the following properties:
 | ---- | ---- | ---- | ---- |
 | bgColor | string | no | Spinner background color |
 | className | string | no | Class name to style the spinner yourself. |
-| spinnerProps | ISpinnerProps | no | Spinner properties from Office UI Fabric. |
+| spinnerProps | ISpinnerProps | no | Spinner properties from Fluent UI. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyPaneHelpers)

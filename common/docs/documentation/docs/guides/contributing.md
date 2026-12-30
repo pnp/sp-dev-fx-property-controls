@@ -4,14 +4,26 @@ We appreciate that you're interested in helping with moving the project forward.
 
 Sharing is caring!
 
+## Set up your development environment
+
+The repository is a [Rush](https://rushjs.io/) monorepo. Follow [Minimal Path to Awesome](./mpa.md) to install the dependencies, build the packages and run the test web part.
+
+| Folder | Content |
+| ---- | ---- |
+| `libraries/spfx-property-controls` | The published `@pnp/spfx-property-controls` library: controls, shared services and localization |
+| `apps/property-controls-tests` | Private SPFx web part to try out the controls. It is not published |
+| `common/docs/documentation` | This documentation |
+| `common/config/rush` | Rush configuration and the shared `pnpm-lock.yaml` |
+
 ## You have an idea for a new control
 
 Awesome! Good ideas are invaluable for every product. Before you start hacking away, please check if there is no similar idea already listed in the [issue list](https://github.com/pnp/sp-dev-fx-property-controls/issues). If not, please create a new issue describing your idea. Once we agree on the feature scope and architecture, the feature will be ready for building. Don't hesitate to mention in the issue if you'd like to build the feature yourself.
 
-When building a new control in `libraries/spfx-property-controls/src`, add it to
-the test web part in `apps/property-controls-tests/src` using package imports
-so that everyone can test it out. Add its documentation under
-`common/docs/documentation/docs/controls`.
+When building a new control:
+
+- add the control to `libraries/spfx-property-controls/src/propertyFields`, and an entry point for it to `libraries/spfx-property-controls/src`, for example `PropertyFieldNumber.ts`
+- add it to the test web part in `apps/property-controls-tests/src` so that everyone can test it out. Import it from `@pnp/spfx-property-controls/lib/...`, not with a relative path
+- add a documentation page to `common/docs/documentation/docs/controls`, and link it in `docs/index.md` and `mkdocs.yml`
 
 ## You have a suggestion for improving an existing control
 
@@ -29,17 +41,17 @@ Typos are embarrassing! Most PR's that fix typos will be accepted immediately. I
 
 Before contributing:
 
-- ensure that the **v4-dev** branch on your fork is in sync with the original **sp-dev-fx-property-controls** repository
+- ensure that the **dev** branch on your fork is in sync with the original **sp-dev-fx-property-controls** repository
 
 ```bash
 # assuming you are in the folder of your locally cloned fork....
-git checkout v4-dev
+git checkout dev
 
 # assuming you have a remote named `upstream` pointing to the official **sp-dev-fx-property-controls** repo
 git fetch upstream
 
-# update your local v4-dev to be a mirror of what's in the main repo
-git pull --rebase upstream v4-dev
+# update your local dev to be a mirror of what's in the main repo
+git pull --rebase upstream dev
 ```
 
 - create a feature branch for your change. If you'll get stuck on an issue or merging your PR will take a while, this will allow you to have a clean dev branch that you can use for contributing other changes
@@ -52,7 +64,10 @@ git checkout -b my-contribution
 
 - **DO** follow the same project and test structure as the existing project.
 - **DO** include tests when adding new functionality and features. When fixing bugs, start with adding a test that highlights how the current behavior is broken.
+- **DO** update the documentation page of a control when you change its properties.
 - **DO** keep discussions focused. When a new or related topic comes up it's often better to create new issue than to side track the conversation.
+- **DO NOT** install packages with `npm`, `pnpm` or `yarn` directly. Use Rush, as described in [Minimal Path to Awesome](./mpa.md#update-dependencies).
+- **DO NOT** add SPFx, React or ReactDOM to the `dependencies` of the library. They have to stay in `peerDependencies`, with matching `devDependencies`.
 - **DO NOT** submit PR's for coding style changes.
 - **DO NOT** surprise us with big PR's. Instead file an issue & start a discussion so we can agree on a direction before you invest a large amount of time.
 - **DO NOT** commit code you didn't write.

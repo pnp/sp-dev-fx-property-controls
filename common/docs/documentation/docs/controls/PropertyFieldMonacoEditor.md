@@ -6,7 +6,7 @@ This control implement Microsoft Monaco Editor.
 
 ![PropertyFieldMonacoEditor example](../assets/monacoEditor1.png)
 ![PropertyFieldMonacoEditor example](../assets/monacoEditor2.png)
-![PropertyFieldMonacoEditor example](../assets/monacoEditor3.png)
+![PropertyFieldMonacoEditor example](../assets/monacoeditor3.png)
 
 ## How to use this control in your solutions
 
@@ -28,7 +28,7 @@ export interface IPropertyControlsTestWebPartProps {
 - Add the custom property control to the `groupFields` of the web part property pane configuration:
 
 ```TypeScript
-PropertyFieldMonacoEditor('monacoEditor', {
+PropertyFieldMonacoEditor('monacoEditorValue', {
       key: 'monacoEditor',
       value: this.properties.monacoEditorValue,
       showMiniMap: true,
@@ -45,12 +45,12 @@ The `PropertyFieldMonacoEditor` control can be configured with the following pro
 | Property                  | Type                                           | Required | Description                                                                                                      |
 | ------------------------- | ---------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
 | key                       | string                                         | yes      | An unique key that indicates the identity of this control.                                                       |
-| value                     | number                                         | yes      | Value field.                                                                                                     |
-| theme                     | string                                         | no       | 'vs-dark'                                                                                                        |
+| value                     | string                                         | yes      | Value field.                                                                                                     |
+| theme                     | 'vs-dark' \| 'vs-light' \| 'hc-black'           | no       | Theme of the editor                                                                                              |
 | readOnly                  | boolean                                        | no       | editor is read only                                                                                              |
 | showLineNumbers           | boolean                                        | no       | Show line number - default no                                                                                    |
 | showMiniMap               | boolean                                        | no       | Show Mini Map -  default yes                                                                                    |
-| onChange                  | (newValue:string) => void;                     | no       | If set, this method is used to get the the input value when it changed                                           |
+| onChange                  | (newValue: string) => void                     | no       | If set, this method is used to get the the input value when it changed                                           |
 | language                  | string                                         | yes      | language, please see https://microsoft.github.io/monaco-editor/index.html for all supported languages            |
 | jsonDiagnosticsOptions    | monaco.languages.json.DiagnosticsOptions       | no       | see https://microsoft.github.io/monaco-editor/api/interfaces/monaco.languages.json.DiagnosticsOptions.html       |
 | jscriptDiagnosticsOptions | monaco.languages.typescript.DiagnosticsOptions | no       | see https://microsoft.github.io/monaco-editor/api/interfaces/monaco.languages.typescript.DiagnosticsOptions.html |

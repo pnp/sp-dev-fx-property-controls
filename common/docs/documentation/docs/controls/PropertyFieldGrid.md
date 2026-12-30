@@ -12,78 +12,86 @@ This control generates a Grid Control .
 - Import the following modules to your component:
 
 ```TypeScript
-import { PropertyFieldGrid, IItem} from '@pnp/spfx-property-controls/lib/PropertyFieldGrid';
+import { PropertyFieldGrid } from '@pnp/spfx-property-controls/lib/PropertyFieldGrid';
+import { IItem } from '@pnp/spfx-property-controls/lib/propertyFields/propertyFieldGrid/grid/IItem';
 ```
 
+- Create a new property for your web part, for example:
+
 ```TypeScript
+export interface IPropertyControlsTestWebPartProps {
+  gridItems: IItem[];
+}
+```
 
-- define the items to show in the grid:
+- Define the items to show in the grid. This example uses an icon from the `@fluentui/react-icons` package, which you have to install in your project:
 
-const gridItems:IItem[] = [
+```TypeScript
+import { DocumentBulletListRegular } from '@fluentui/react-icons';
+
+const gridItems: IItem[] = [
   {
     key: "1",
-    icon: React.createElement(DocumentBulletListRegular) ,
+    icon: React.createElement(DocumentBulletListRegular),
     title: "File 1",
     description: "This is the first document"
   },
   {
     key: "2",
-    icon: React.createElement(DocumentBulletListRegular) ,
+    icon: React.createElement(DocumentBulletListRegular),
     title: "File 2",
-    description: "This is the 2 document"
-  },
-  {
-    key: "3",
-    icon: React.createElement(DocumentBulletListRegular) ,
-    title: "File 3",
-    description: "This is the 3 document"
-  },
-  {
-    key: "4",
-    icon: React.createElement(DocumentBulletListRegular) ,
-    title: "File 4",
-    description: "This is the 4 document"
+    description: "This is the second document"
   }
- ];
+];
+```
 
-- Add the custom property Grid to the `groupFields` of the web part property pane configuration:
+- Add the custom property control to the `groupFields` of the web part property pane configuration:
 
- PropertyFieldGrid('gridItems', {
-          multiSelect: true,
-          items: gridItems,
-          label: 'Grid Items',
-          key: 'gridFieldId',
-          defaultSelectedItems: this.properties.gridItems,
-          maxHeight: 500,
-          className: 'gridClass',
-          styles:  {padding: 10},
-          isVisible: true,
-          maxHeight: 500,
-          column1Label: 'File',
-          column2Label: 'Location',
-          onSelected: (item: IItem[]) => {
-            console.log(item);
-          }
-          )
+```TypeScript
+PropertyFieldGrid('gridItems', {
+  key: 'gridFieldId',
+  label: 'Grid Items',
+  items: gridItems,
+  defaultSelectedItems: this.properties.gridItems,
+  multiSelect: true,
+  maxHeight: 500,
+  className: 'gridClass',
+  styles: { padding: 10 },
+  isVisible: true,
+  column1Label: 'File',
+  column2Label: 'Location',
+  onSelected: (items: IItem[]) => {
+    console.log(items);
+  }
+})
 ```
 
 ## Implementation
 
 The `PropertyFieldGrid` control can be configured with the following properties:
 
-| Property  | Type           | Required | Description                                                |
-| --------- | -------------- | -------- | ---------------------------------------------------------- |
-| key       | string         | yes      | An unique key that indicates the identity of this control. |
-| styles    | IButtonStyles  | no       | styles object (root container)                                             |
-| classname | string         | no       | css ClassName (root container)                                           |
-| isVisible | boolean        | no     | Indicate if grid is visible                              |
-| label     | string         | no       | label of Grid                                            |
-| defaultSelectedItems | (items:IItem[]) =>void     | no     | defined default Item selected                    |
-| maxHeigth | number     | no       | max height of the container , default 400px                                         |
-| onSelected  | item[]        | no       | selected Items when are selected                                            |
-| items   | IItem[] | yes      | Items to show                                         |
-| multiSelect   | boolean        | no      | Enable multiSelect , default single                                          |
-| column1Label   | string        | no      | Label for header of first grid column                                           |
-| column2Label   | string        | no      | Label for header of second grid column                                          |
+| Property | Type | Required | Description |
+| ---- | ---- | ---- | ---- |
+| key | string | yes | An unique key that indicates the identity of this control. |
+| items | IItem[] | yes | Items to show. |
+| label | string | no | Label of the grid. |
+| defaultSelectedItems | IItem[] | no | Items selected by default. |
+| onSelected | (items: IItem[]) => void | no | Callback that receives the selected items when the selection changes. |
+| multiSelect | boolean | no | Enables selection of multiple items. By default a single item can be selected. |
+| isVisible | boolean | no | Indicates if the grid is visible. |
+| maxHeight | number | no | Maximum height of the container in pixels. Default is 400. |
+| styles | React.CSSProperties | no | Styles of the root container. |
+| className | string | no | CSS class name of the root container. |
+| column1Label | string | no | Label for the header of the first grid column. |
+| column2Label | string | no | Label for the header of the second grid column. |
+
+Interface `IItem`
+
+| Property | Type | Required | Description |
+| ---- | ---- | ---- | ---- |
+| key | string | yes | Unique key of the item. |
+| icon | string \| JSX.Element | yes | Icon of the item. |
+| title | string \| JSX.Element | yes | Title of the item. |
+| description | string \| JSX.Element | yes | Description of the item. |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyFieldGrid)

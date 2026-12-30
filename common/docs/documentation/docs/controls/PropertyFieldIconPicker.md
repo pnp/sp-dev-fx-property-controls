@@ -1,9 +1,9 @@
 # IconPicker control
 
-Property pane icon picker control that allows to search and select an icon from office-ui-fabric-react icons.
+Property pane icon picker control that allows to search and select an icon from the Fluent UI icons.
 
 ## Overview
-The control allows selecting an icon from the list of icons available in the office-ui-fabric-react library. Icon list is a static copy of available icons. Currently, only one icon selection is supported.
+The control allows selecting an icon from the list of icons available in the Fluent UI library. Icon list is a static copy of available icons. Currently, only one icon selection is supported.
 ![Icon Picker overview](../assets/IconPickerOverview.png)
 
 
@@ -47,10 +47,10 @@ The PropertyFieldIconPicker component can be configured with the following prope
 | onSave | (iconName: string) => void | yes | Handler when the icon has been selected and picker has been closed. |
 | onChanged | (iconName: string) => void | no | Handler when the icon selection has been changed. |
 | disabled | boolean | no | Specifies if the picker button is disabled |
-| buttonClassName | boolean | no | If provided, additional class name will be added to the picker button |
-| panelClassName | boolean | no | If provided, additional class name will be added to the picker panel |
+| buttonClassName | string | no | If provided, additional class name will be added to the picker button |
+| panelClassName | string | no | If provided, additional class name will be added to the picker panel |
 | currentIcon | string | no | Specifies default selected icon |
-| renderOption | `dialog`, `panel` | no | Specifies how to render list of Icons, Values :  'Panel' or 'Dialog' default value 'Panel' |
+| renderOption | 'panel' \| 'dialog' | no | Specifies how to render the list of icons. Default value is `panel`. |
 | onPropertyChange | function | yes | Defines a `onPropertyChange` function to raise when the teams get changed. |
 | properties | any | yes | Parent web part properties, this object is used to update the property value. |
 | key | string | yes | An unique key that indicates the identity of this control. |

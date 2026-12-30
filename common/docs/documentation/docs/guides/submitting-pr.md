@@ -9,22 +9,30 @@ We appreciate your initiative and would love to integrate your work with the res
 
 ```bash
 # assuming you are in the folder of your locally cloned fork....
-git checkout v4-dev
+git checkout dev
 
 # assuming you have a remote named `upstream` pointing to the official **sp-dev-fx-property-controls** repo
 git fetch upstream
 
-# update your local v4-dev branch to be a mirror of what's in the main repo
-git pull --rebase upstream v4-dev
+# update your local dev branch to be a mirror of what's in the main repo
+git pull --rebase upstream dev
 
 # switch to your branch where you are working, say "issue-xyz"
 git checkout issue-xyz
 
-# update your branch to update its fork point to the current tip of v4-dev & put your changes on top of it
-git rebase v4-dev
+# update your branch to update its fork point to the current tip of dev & put your changes on top of it
+git rebase dev
 ```
 
-- Submit v4 PRs to the **v4-dev** branch of the main repo.
+- Build both packages and run the package checks from the repository root:
+
+```bash
+node common/scripts/install-run-rush.js rebuild
+node --test common/tests/*.test.cjs
+```
+
+- If you changed dependencies, commit `common/config/rush/pnpm-lock.yaml` together with the `package.json` files.
+- Submit PRs to the **dev** branch of the main repo.
 - Let us know what's in the PR: is it a new command, bug fix or a minor update in the docs? The clearer the information you provide, the quicker your PR can be verified and merged
 - Ideally 1 PR = 1 commit - this makes it easier to keep the log clear for everyone and track what's changed. If you're new to working with git, we'll squash your commits for you when merging your changes into the main repo
 - Don't worry about changing the version or adding yourself to the list of contributors in `package.json`. We'll do that for you when merging your changes.

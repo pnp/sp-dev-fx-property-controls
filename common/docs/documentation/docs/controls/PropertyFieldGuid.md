@@ -51,7 +51,7 @@ The `PropertyFieldGuid` control can be configured with the following properties:
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | key | string | yes | An unique key that indicates the identity of this control. |
-| label | string | yes | Property field label displayed on top. |
+| label | string | no | Property field label displayed on top. |
 | value | string | no | Value to be displayed in the Guid field. |
 | errorMessage | string | no | If set, this will be displayed as an error message. |
 

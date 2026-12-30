@@ -4,8 +4,8 @@ Role Definition picker control allows to select role definitions of a specific w
 
 
 ## Overview
-The control allows a you to pick role definitions from a dropdown control. It supports role definition selection using the dropdown control of Office fabric UI with multi-select enabled. 
-![Role Definition Picker overview](../assets/roleDef1.png)
+The control allows a you to pick role definitions from a dropdown control. It supports role definition selection using the dropdown control of Fluent UI with multi-select enabled. 
+![Role Definition Picker overview](../assets/roleDef1.PNG)
 
 
 **PropertyFieldRoleDefinitionPicker example usage**
@@ -56,13 +56,12 @@ The `PropertyFieldRoleDefinitionPicker` control can be configured with the follo
 | onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the data gets changed. |
 | label | string | no | Specifies the text describing the role definition picker. |
 | webAbsoluteUrl | string | no | Absolute Web Url of target site (user requires permissions) |
-| required | boolean | no | Sets the label to inform that the value is required. |
 | disabled | boolean | no | Specifies if the picker button is disabled |
-| roleDefinitions | IRoleDefinitionInformation[] | yes | The value of selected role definitions
+| roleDefinitions | IRoleDefinitionInformation[] | no | The value of selected role definitions |
 | multiSelect | boolean | no | Specify if you want to have a single or multi-select role definition picker. By default this is set to `true` (multi-select role picker). |
-| selectedRoleDefinition | string[] | no | Pre-selected role definitions for the picker control
-| roleDefinitionsToExclude | string[] | no | Role definitions to be excluded from the picker control
-| onRoleDefinitionsRetrieved | `(roleDefinitions: IRoleDefinitionInformation[]) => PromiseLike<IRoleDefinitionInformation[]> | IRoleDefinitionInformation[]` | no | Callback that is called before the dropdown is populated. |
+| selectedRoleDefinition | string[] | no | Pre-selected role definitions for the picker control |
+| roleDefinitionsToExclude | string[] | no | Role definitions to be excluded from the picker control |
+| onRoleDefinitionsRetrieved | (roleDefinitions: IRoleDefinitionInformation[]) => PromiseLike&lt;IRoleDefinitionInformation[]> \| IRoleDefinitionInformation[] | no | Callback that is called before the dropdown is populated. |
 | onGetErrorMessage | function | no | The method is used to get the validation error message and determine whether the input value is valid or not. See [this documentation](https://dev.office.com/sharepoint/docs/spfx/web-parts/guidance/validate-web-part-property-values) to learn how to use it. |
 
 
@@ -91,6 +90,6 @@ type `RoleTypeKind`
 
 | Value | Type |
 | ---- | ---- |
-| RoleTypeKind | `0 | 1 | 2 | 3 | 4 | 5 | 6 | 7` |
+| RoleTypeKind | 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyFieldRoleDefinitionPicker)

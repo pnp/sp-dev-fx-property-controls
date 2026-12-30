@@ -3,17 +3,16 @@
 This repository provides developers with a set of reusable property pane controls that can be used in their SharePoint Framework (SPFx) solutions.
 
 !!! attention
-    In order to migrate to `v2` and `v3` from `v1` it is advised to follow this guide: [Migrating from V1](./guides/migrate-from-v1).
+    To migrate from `v3` to `v4` follow this guide: [Migrating from V3](./guides/migrate-from-v3.md). If you are still using `v1`, start with [Migrating from V1](./guides/migrate-from-v1.md).
 
 ## Library Versions
-The three released major versions and the v4 development version are listed below.
-Reference the table to see what version to use in your project.
+Reference the table below to see what version to use in your project.
 
 | Version | SPFx minimal dependency | Fluent UI (Office UI Fabric React) version | SharePoint Version | Comments |
 | ------- | ----------------------- | ------------------------------------------ | ------------------ | -------- |
-| `v4` (beta) | `1.24.1` | `8.106.4` | Online | Requires React 18. SPFx, React, ReactDOM and React typings are peer dependencies supplied by the consuming project. |
-| `v3` | `1.13.*` | `7.174.1` | Online | The most current, actively maintained version of the library. |
-| `v2` | `1.11.0` | `6.214.0` | Online | The version deprecated and not actively maintained.<br>We strongly recommend to update to SPFx `1.13.*` and `v3` of Controls. |
+| `v4` | `1.24.1` | `8.106.4` | Online | The most current, actively maintained version of the library. Requires React 18. SPFx, React, ReactDOM and React typings are peer dependencies supplied by your project. |
+| `v3` | `1.13.*` | `7.174.1`<br>`8.106.4` since `3.15.0` | Online | Use this version if your project is on an SPFx version earlier than `1.24.1`.<br>The latest version is `3.25.0`, based on SPFx `1.23.2` and React 17. |
+| `v2` | `1.11.0` | `6.214.0` | Online | The version deprecated and not actively maintained.<br>We strongly recommend to update to a newer SPFx version and `v4` of Controls. |
 | `v1` | `1.3.0` | `5.131.0` | On-Prem | The version is maintained for SharePoint On-Prem 2016 and 2019 implementations. Be aware that the controls might not work in solutions you're building for on-premises. As for on-premises solutions version `1.1.0` will get used. |
 
 !!! attention
@@ -31,8 +30,11 @@ Enter the following command to install the dependency to your project:
 npm install @pnp/spfx-property-controls --save --save-exact
 ```
 
-For the v4 development release, use `@pnp/spfx-property-controls@beta4` instead.
-Existing `@pnp/spfx-property-controls/lib/...` imports remain unchanged.
+This installs `v4`, which requires SPFx `1.24.1` or later and React 18. If your project uses an earlier SPFx version, install `v3` instead:
+
+```
+npm install @pnp/spfx-property-controls@3 --save --save-exact
+```
 
 ### Configuration
 
@@ -70,7 +72,9 @@ The following controls are currently available:
 - [PropertyFieldCollectionData](./controls/PropertyFieldCollectionData) (Property pane collection data editor)
 - [PropertyFieldColorPicker](./controls/PropertyFieldColorPicker) (Property pane color picker)
 - [PropertyFieldColumnPicker](./controls/PropertyFieldColumnPicker) (Property pane list column picker)
+- [PropertyFieldContentTypePicker](./controls/PropertyFieldContentTypePicker) (Property pane content type picker)
 - [PropertyFieldDateTimePicker](./controls/PropertyFieldDateTimePicker) (Property pane date and time selector)
+- [PropertyFieldEditableComboBox](./controls/PropertyFieldEditableComboBox) (Property pane combo box that allows adding new options)
 - [PropertyFieldFilePicker](./controls/PropertyFieldFilePicker) (Property pane file picker)
 - [PropertyFieldFolderPicker](./controls/PropertyFieldFolderPicker) (Property pane folder picker)
 - [PropertyFieldGrid](./controls/PropertyFieldGrid) (Property pane Grid control)
@@ -88,13 +92,14 @@ The following controls are currently available:
 - [PropertyFieldSearch](./controls/PropertyFieldSearch) (Property pane search box)
 - [PropertyFieldSitePicker](./controls/PropertyFieldSitePicker) (Property pane site selector)
 - [PropertyFieldSpinButton](./controls/PropertyFieldSpinButton) (Property pane spin button)
-- [PropertyFieldSpinner](./controls/PropertyFieldSpinButton) (Property pane spinner)
+- [PropertyFieldSpinner](./controls/PropertyFieldSpinner) (Property pane spinner)
 - [PropertyFieldSwatchColorPicker](./controls/PropertyFieldSwatchColorPicker) (Property pane color selector)
 - [PropertyFieldTeamPicker](./controls/PropertyFieldTeamPicker) (Property pane team selector)
 - [PropertyFieldTermPicker](./controls/PropertyFieldTermPicker) (Property pane managed metadata term selector)
 - [PropertyFieldEnterpriseTermPicker](./controls/PropertyFieldEnterpriseTermPicker) (Property pane managed metadata term selector for enterprise scenarios)
-- [PropertyFieldViewPicker](./controls/PropertyFIeldViewPicker) (Property pane view selector)
+- [PropertyFieldViewPicker](./controls/PropertyFieldViewPicker) (Property pane view selector)
 - [PropertyPaneMarkdownContent](./controls/PropertyPaneMarkdownContent) (Property pane markdown content)
+- [PropertyPanePalettePicker](./controls/PropertyPanePalettePicker) (Property pane color palette picker)
 - [PropertyPanePropertyEditor](./controls/PropertyPanePropertyEditor) (Property pane control that allows raw editing, export and import of webpart properties)
 - [PropertyPaneWebPartInformation](./controls/PropertyPaneWebPartInformation) (Property pane webpart information panel)
 

@@ -129,10 +129,10 @@ The `PropertyFieldCollectionData` control can be configured with the following p
 | panelDescription | string | no | Property that allows you to specify a description in the collection panel. | |
 | manageBtnLabel | string | yes | Label of the button to open the panel. | |
 | saveBtnLabel | string | no | Label of the save button. | |
-| saveAndAddBtnLabel | string | yes | Label of the save and add button. | |
-| cancelBtnLabel | string | yes | Label of the cancel button. | |
+| saveAndAddBtnLabel | string | no | Label of the save and add button. | |
+| cancelBtnLabel | string | no | Label of the cancel button. | |
 | fields | ICustomCollectionField[] | yes | The fields to be used for the list of collection data. | |
-| value | string | yes | The collection data value. | |
+| value | any[] | yes | The collection data value. | |
 | enableSorting | boolean | no | Specify if you want to be able to sort the items in the collection. | false |
 | disabled | boolean | no | Specify if the control is disabled. | false |
 | disableItemCreation | boolean | no | Allows you to specify if user can create new items. | false |
@@ -151,12 +151,12 @@ Interface `ICustomCollectionField`
 | disable | (item: any) => boolean | no | Conditionally disable a field. |
 | disableEdit | boolean | no | Allows you to specify if a field is disabled for editing. |
 | required | boolean | no | Specify if the field is required. |
-| options | [IDropdownOption[]](https://developer.microsoft.com/en-us/fabric#/components/dropdown) \| (fieldId: string, item: any) => IDropdownOption[] | no | Dropdown options. Only necessary when dropdown type is used. Options can be either a static array or a function that will calculate the values dynamically and can react to the current item. |
-| onRenderOption | IRenderFunction<ISelectableOption> | no | Dropdown custom options render method. Only for the **dropdown** field type. |
+| options | ICustomDropdownOption[] \| ((fieldId: string, item: any) => ICustomDropdownOption[]) | no | Dropdown options. `ICustomDropdownOption` is the Fluent UI [IDropdownOption](https://developer.microsoft.com/en-us/fluentui#/controls/web/dropdown) that also accepts `boolean` keys. Only necessary when dropdown type is used. Options can be either a static array or a function that will calculate the values dynamically and can react to the current item. |
+| onRenderOption | IRenderFunction&lt;ISelectableOption> | no | Dropdown custom options render method. Only for the **dropdown** field type. |
 | placeholder | string | no | Placeholder text which will be used for the input field. If not provided the input title will be used. |
 | defaultValue | any | no | Specify a default value for the input field. |
 | deferredValidationTime | number | no | Field will start to validate after users stop typing for `deferredValidationTime` milliseconds. Default: 200ms. |
-| onGetErrorMessage | (value: any, index: number, crntItem: any): string \| Promise<string> | no | The method is used to get the validation error message and determine whether the input value is valid or not. It provides you the current row index and the item you are currently editing. |
+| onGetErrorMessage | (value: any, index: number, currentItem: any) => string \| Promise&lt;string> | no | The method is used to get the validation error message and determine whether the input value is valid or not. It provides you the current row index and the item you are currently editing. |
 | onCustomRender | (field: ICustomCollectionField, value: any, onUpdate: (fieldId: string, value: any) => void, item: any, itemUniqueId: string, onCustomFieldValidation: (fieldId: string, errorMessage: string) => void) => JSX.Element | no | This property is only required if you are using the `custom` field type and it can be used to specify the custom rendering of your control in the collection data. |
 | isVisible | (field: ICustomCollectionField, items: any[]) => boolean | no | The method is used to toggle column visibility depending on current state of editing items |
 | iconFieldRenderMode | CollectionIconFieldRenderMode | no | Icon field render mode: text box or `IconPicker` |
@@ -169,7 +169,7 @@ Enum `CustomCollectionFieldType`
 | number | Number field |
 | boolean | Checkbox |
 | dropdown | Dropdown field. You will have to specify the `options` property when using this field type |
-| fabricIcon | Name of the [Office UI Fabric icon](https://developer.microsoft.com/en-us/fabric#/styles/icons) |
+| fabricIcon | Name of the [Fluent UI icon](https://developer.microsoft.com/en-us/fluentui#/styles/web/icons) |
 | url | URL field |
 | custom | This gives you control over the whole field rendering. Be sure to provide the `onCustomRender` method to render your control in the collection data. |
 | color | Color field |

@@ -16,7 +16,12 @@ The control automatically retrieves the columns for a given SharePoint list:
 2. Import the following modules to your component:
 
 ```TypeScript
-import { PropertyFieldColumnPicker, PropertyFieldColumnPickerOrderBy } from '@pnp/spfx-property-controls/lib/PropertyFieldColumnPicker';
+import {
+  IColumnReturnProperty,
+  IPropertyFieldRenderOption,
+  PropertyFieldColumnPicker,
+  PropertyFieldColumnPickerOrderBy
+} from '@pnp/spfx-property-controls/lib/PropertyFieldColumnPicker';
 ```
 
 3. You'll probably want to use this control in combination with the [PropertyFieldListPicker](./PropertyFieldListPicker.md). Make sure to select the `multiSelect` prop to `false`, as this control is designed to work with a single list. Store the list id in your web part properties, as follows:
@@ -37,7 +42,7 @@ export interface IPropertyControlsTestWebPartProps {
   // END: Added
 
   // BEGIN: Added
-  multiColumn: string; // Stores the multi column property (property can be configured)
+  multiColumn: string[]; // Stores the multi column property (property can be configured)
   // END: Added
 }
 ```
@@ -50,7 +55,7 @@ PropertyFieldColumnPicker('column', {
     label: 'Select a column',
     context: this.context,
     selectedColumn: this.properties.column,
-    listId: this.properties.singleListFiltered,
+    listId: this.properties.list,
     disabled: false,
     orderBy: PropertyFieldColumnPickerOrderBy.Title,
     onPropertyChange: this.onPropertyPaneFieldChanged.bind(this),
@@ -67,7 +72,7 @@ PropertyFieldColumnPicker('multiColumn', {
     label: 'Select columns',
     context: this.context,
     selectedColumn: this.properties.multiColumn,
-    listId: this.properties.singleListFiltered,
+    listId: this.properties.list,
     disabled: false,
     orderBy: PropertyFieldColumnPickerOrderBy.Title,
     onPropertyChange: this.onPropertyPaneFieldChanged.bind(this),
@@ -85,7 +90,7 @@ PropertyFieldColumnPicker('multiColumn', {
     label: 'Select columns',
     context: this.context,
     selectedColumn: this.properties.multiColumn,
-    listId: this.properties.singleListFiltered,
+    listId: this.properties.list,
     disabled: false,
     orderBy: PropertyFieldColumnPickerOrderBy.Title,
     onPropertyChange: this.onPropertyPaneFieldChanged.bind(this),
@@ -95,7 +100,7 @@ PropertyFieldColumnPicker('multiColumn', {
     key: 'multiColumnPickerFieldId',
     displayHiddenColumns: false,
     columnReturnProperty: IColumnReturnProperty.Title,
-    multiSelect: true
+    multiSelect: true,
     renderFieldAs: IPropertyFieldRenderOption["Multiselect Dropdown"]
 })
 ```
@@ -107,12 +112,12 @@ The `PropertyFieldColumnPicker` control can be configured with the following pro
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | label | string | yes | Property field label displayed on top. |
-| listId | string | yes | The ID of the list or library you wish to select a column(s) from. |
+| listId | string | no | The ID of the list or library you wish to select a column(s) from. No columns are listed until it is set. |
 | disabled | boolean | no | Specify if the control needs to be disabled. |
 | context | BaseComponentContext | yes | Context of the current web part. |
 | selectedColumn | string \| string[] | no | Initial selected column(s) of the control. |
 | orderBy | PropertyFieldColumnPickerOrderBy | no | Specify the property on which you want to order the retrieve set of columns. |
-multiSelect | boolean | no | Specify if you want to have a single or multi-column picker. By default this is set to `false` (single column picker).
+| multiSelect | boolean | no | Specify if you want to have a single or multi-column picker. By default this is set to `false` (single column picker). |
 | webAbsoluteUrl | string | no | Absolute Web Url of target site (user requires permissions) |
 | onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the date gets changed. |
 | properties | any | yes | Parent web part properties, this object is use to update the property value.  |
@@ -121,10 +126,10 @@ multiSelect | boolean | no | Specify if you want to have a single or multi-colum
 | deferredValidationTime | number | no | Control will start to validate after users stop typing for `deferredValidationTime` milliseconds. Default value is 200. |
 | columnsToExclude | string[] | no | Defines columns by which should be excluded from the column picker control. You can specify column titles or IDs |
 | filter | string | no | Filter columns from OData query. |
-| onColumnsRetrieved | (columns: ISPColumn[]) => PromiseLike<ISPColumn[]> \| ISPColumn[] | no | Callback that is called before the dropdown is populated. |
-displayHiddenColumns | boolean | no | Hidden columns to be returned or not. By default this is set to `false` (No Hidden columns) |
-columnReturnProperty | IColumnReturnProperty | no | Property to be returned for the selected column(s). |
-renderFieldAs | IPropertyFieldRenderOption | no | Property to render the control as `Choice group` or `Multiselect Dropdown`. This is applicable only if the multiselect is `true`. By default the control will be displayed as `Choice Group`
+| onColumnsRetrieved | (columns: ISPColumn[]) => PromiseLike&lt;ISPColumn[]> \| ISPColumn[] | no | Callback that is called before the dropdown is populated. |
+| displayHiddenColumns | boolean | no | Hidden columns to be returned or not. By default this is set to `false` (No Hidden columns) |
+| columnReturnProperty | IColumnReturnProperty | no | Property to be returned for the selected column(s). |
+| renderFieldAs | IPropertyFieldRenderOption | no | Property to render the control as `Choice group` or `Multiselect Dropdown`. This is applicable only if the multiselect is `true`. By default the control will be displayed as `Choice Group` |
 
 Enum `PropertyFieldColumnPickerOrderBy`
 
@@ -142,9 +147,10 @@ Enum `IColumnReturnProperty`
 | Internal Name | Column `InternalName` to be returned | 
 
 Enum `IPropertyFieldRenderOption`
+
 | Name | Description |
 | ---- | ---- |
-| Choice Group | Render the control as multi-select checkbox list
-| Multiselect Dropdown | Render the control as multi-select dropdown
+| Choice Group | Render the control as multi-select checkbox list |
+| Multiselect Dropdown | Render the control as multi-select dropdown |
 
 ![](https://telemetry.sharepointpnp.com/sp-dev-fx-property-controls/wiki/PropertyFieldColumnPicker)

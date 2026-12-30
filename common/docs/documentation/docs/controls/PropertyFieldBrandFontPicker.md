@@ -33,10 +33,8 @@ export interface IPropertyControlsTestWebPartProps {
 PropertyFieldBrandFontPicker('brandFont', {
   label: 'Brand Font',
   initialValue: this.properties.brandFont,
-  onSelectionChanged: (fontToken) => {
-    this.properties.brandFont = fontToken.value;
-    this.onPropertyPaneFieldChanged('brandFont', fontToken.value);
-  },
+  onPropertyChange: this.onPropertyPaneFieldChanged,
+  properties: this.properties,
   context: this.context,
   showPreview: true,
   key: 'brandFontFieldId'
@@ -45,7 +43,7 @@ PropertyFieldBrandFontPicker('brandFont', {
 
 ## Using Custom Font Tokens
 
-You can provide your own list of font tokens instead of relying on Brand Center:
+You can provide your own list of font tokens instead of relying on Brand Center. Set `category` to `site` or `microsoft`: the dropdown only lists tokens from these two groups, under **From this site** and **From Microsoft**.
 
 ```TypeScript
 import { IBrandFontToken } from '@pnp/spfx-property-controls/lib/PropertyFieldBrandFontPicker';
@@ -55,23 +53,21 @@ const customFontTokens: IBrandFontToken[] = [
     name: 'corporateHeading',
     displayName: 'Corporate Heading Font',
     value: '"Montserrat", sans-serif',
-    category: 'custom'
+    category: 'site'
   },
   {
     name: 'corporateBody',
     displayName: 'Corporate Body Font',
     value: '"Open Sans", sans-serif',
-    category: 'custom'
+    category: 'site'
   }
 ];
 
 PropertyFieldBrandFontPicker('brandFont', {
   label: 'Custom Brand Font',
   initialValue: this.properties.brandFont,
-  onSelectionChanged: (fontToken) => {
-    this.properties.brandFont = fontToken.value;
-    this.onPropertyPaneFieldChanged('brandFont', fontToken.value);
-  },
+  onPropertyChange: this.onPropertyPaneFieldChanged,
+  properties: this.properties,
   context: this.context,
   customFontTokens: customFontTokens,
   showPreview: true,
@@ -85,9 +81,10 @@ The `PropertyFieldBrandFontPicker` control can be configured with the following 
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| label | string | no | Property field label displayed on top. |
-| initialValue | string | no | Initial font value to be selected. |
-| onSelectionChanged | function | yes | Callback function when a font is selected. Returns the selected IBrandFontToken. |
+| label | string | yes | Property field label displayed on top. |
+| initialValue | string | no | Initial font value to be selected. Matched against the `value` of the font tokens. |
+| onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the selected font changes. The new value is the `value` of the selected font token. |
+| properties | any | no | Parent web part properties, this object is used to update the property value. |
 | context | BaseComponentContext | yes | The SPFx component context. |
 | customFontTokens | IBrandFontToken[] | no | Array of custom font tokens to display instead of Brand Center fonts. |
 | showPreview | boolean | no | Whether to display font preview text in the dropdown. Default is true. |
@@ -104,28 +101,28 @@ Interface `IBrandFontToken`:
 | displayName | string | yes | Display name shown in the dropdown. |
 | value | string | yes | CSS font-family value (e.g., '"Lato", sans-serif'). |
 | preview | string | no | Optional preview text. |
-| category | string | no | Category for grouping (e.g., 'site', 'microsoft', 'custom'). |
+| category | 'site' \| 'organization' \| 'microsoft' | no | Group of the font token. Only `site` and `microsoft` tokens are listed in the dropdown. |
 | fileUrl | string | no | Optional URL to font file or CSS. |
 
 ## Example
 
 ```TypeScript
 import * as React from 'react';
-import * as ReactDom from 'react-dom';
-import { Version } from '@microsoft/sp-core-library';
-import {
-  BaseClientSideWebPart,
-  IPropertyPaneConfiguration,
-  PropertyPaneTextField
-} from '@microsoft/sp-webpart-base';
+import { createRoot, type Root } from 'react-dom/client';
+import { type IPropertyPaneConfiguration } from '@microsoft/sp-property-pane';
+import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
 
 import { PropertyFieldBrandFontPicker } from '@pnp/spfx-property-controls/lib/PropertyFieldBrandFontPicker';
+
+import * as strings from 'PropertyControlsTestWebPartStrings';
+import PropertyControlsTest from './components/PropertyControlsTest';
 
 export interface IPropertyControlsTestWebPartProps {
   brandFont: string;
 }
 
 export default class PropertyControlsTestWebPart extends BaseClientSideWebPart<IPropertyControlsTestWebPartProps> {
+  private _root: Root | undefined;
 
   public render(): void {
     const element: React.ReactElement<IPropertyControlsTestWebPartProps> = React.createElement(
@@ -135,10 +132,19 @@ export default class PropertyControlsTestWebPart extends BaseClientSideWebPart<I
       }
     );
 
-    ReactDom.render(element, this.domElement);
+    if (!this._root) {
+      this._root = createRoot(this.domElement);
+    }
+
+    this._root.render(element);
   }
 
-  protected get propertyPaneConfiguration(): IPropertyPaneConfiguration {
+  protected onDispose(): void {
+    this._root?.unmount();
+    this._root = undefined;
+  }
+
+  protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
     return {
       pages: [
         {
@@ -152,10 +158,8 @@ export default class PropertyControlsTestWebPart extends BaseClientSideWebPart<I
                 PropertyFieldBrandFontPicker('brandFont', {
                   label: 'Brand Font',
                   initialValue: this.properties.brandFont,
-                  onSelectionChanged: (fontToken) => {
-                    this.properties.brandFont = fontToken.value;
-                    this.onPropertyPaneFieldChanged('brandFont', fontToken.value);
-                  },
+                  onPropertyChange: this.onPropertyPaneFieldChanged,
+                  properties: this.properties,
                   context: this.context,
                   showPreview: true,
                   key: 'brandFontFieldId'

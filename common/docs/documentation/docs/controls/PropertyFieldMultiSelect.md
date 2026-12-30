@@ -53,7 +53,8 @@ The `PropertyFieldMultiSelect` control uses the same implementation as the defau
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
-| selectedKeys | string[] OR number[] | no | Specifies the selected keys. |
+| key | string | yes | An unique key that indicates the identity of this control. |
+| selectedKeys | string[] \| number[] | no | Specifies the selected keys. |
 
 > **Important**: Do not make use of the `selectedKey` property. This property is inherited from the `PropertyPaneDropdown` control.
 

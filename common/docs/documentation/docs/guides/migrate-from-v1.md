@@ -6,6 +6,8 @@ Also, we've bumped up React and Fluent UI versions used in the library. It means
 
 The below guide is an overview of what it takes to migrate from v1 to v2.  If we missed something, please let us know in the issues list so we can update the guide. Thanks!
 
+> If you are already using v3, see [Migrating from v3 to v4](./migrate-from-v3.md).
+
 ## v2 Supports SharePoint Online Only
 
 v2 of Reusable Controls is based on SharePoint Framework 1.11 and, as a result, does not support SharePoint on-premises. 

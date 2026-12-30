@@ -58,9 +58,9 @@ The `PropertyFieldSpinButton` control can be configured with the following prope
 | initialValue | number | no | Initial number value of the control. |
 | step | number | no | The difference between the two adjacent values of the SpinButton (default is 1) |
 | min | number | no | The minimum value (no minimum when unspecified) |
-| max | number | no | The minimum value (no minimum when unspecified) |
-| incrementIconName | string | no | The name of the UI Fabric Font Icon to use for the increment button (defaults to ChevronUpSmall) |
-| decrementIconName | string | no | The name of the UI Fabric Font Icon to use for the decrement button (defaults to ChevronDownSmall) |
+| max | number | no | The maximum value (no maximum when unspecified) |
+| incrementIconName | string | no | The name of the Fluent UI icon to use for the increment button (defaults to ChevronUpSmall) |
+| decrementIconName | string | no | The name of the Fluent UI icon to use for the decrement button (defaults to ChevronDownSmall) |
 | suffix | string | no | An optional string value to append to the field display |
 | decimalPlaces | number | no | The number of decimal places to show/allow (defaults to 0) |
 | properties | any | yes | Parent web part properties, this object is use to update the property value.  |

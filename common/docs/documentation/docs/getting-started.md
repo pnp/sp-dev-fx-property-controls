@@ -10,6 +10,8 @@ Enter the following command to install the dependency to your project:
 npm install @pnp/spfx-property-controls --save --save-exact
 ```
 
+This installs `v4`, which requires SPFx `1.24.1` or later and React 18. See the [library versions](./index.md#library-versions) to find the version for an earlier SPFx version, and [Migrating from V3](./guides/migrate-from-v3.md) if you are upgrading.
+
 ## Configuration
 
 Once the package is installed, you will have to configure the resource file of the property controls to be used in your project. You can do this by opening the `config/config.json` and adding the following line to the `localizedResources` property:

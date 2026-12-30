@@ -44,6 +44,7 @@ The `PropertyPaneWebPartInformation` control has the following properties:
 
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
+| key | string | yes | An unique key that indicates the identity of this control. |
 | description | string | yes | Description content - any HTML |
 | moreInfoLink | string | no | A URL providing optional additional information |
 | moreInfoLinkTarget | string | no | An optional target for the link. Defaults to '_blank' |

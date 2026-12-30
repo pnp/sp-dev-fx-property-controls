@@ -46,7 +46,7 @@ The `PropertyFieldPassword` control can be configured with the following propert
 | ---- | ---- | ---- | ---- |
 | key | string | yes | An unique key that indicates the identity of this control. |
 | label | string | no | Property field label displayed on top. |
-| value | string | no | Value to be displayed in the number field. |
+| value | string | yes | Value to be displayed in the password field. |
 | onChanged | (value: string) => void | no | If set, this method is used to get the the input value |
 
 

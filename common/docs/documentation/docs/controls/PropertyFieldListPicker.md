@@ -58,7 +58,7 @@ The `PropertyFieldListPicker` control can be configured with the following prope
 | disabled | boolean | no | Specify if the control needs to be disabled. |
 | context | BaseComponentContext | yes | Context of the current web part. |
 | selectedList | string \| string[] \| IPropertyFieldList \| IPropertyFieldList[] | no | Initial selected list set of the control. |
-| baseTemplate | number | no | BaseTemplate ID of the lists or libraries you want to return. |
+| baseTemplate | number \| number[] | no | BaseTemplate ID(s) of the lists or libraries you want to return. |
 | includeHidden | boolean | no | Specify if you want to include hidden lists in the list picker. By default this is set to `true`. |
 | orderBy | PropertyFieldListPickerOrderBy | no | Specify the property on which you want to order the retrieve set of lists. |
 | multiSelect | boolean | no | Specify if you want to have a single or multi-list picker. By default this is set to `false` (single list picker). |
@@ -73,9 +73,9 @@ The `PropertyFieldListPicker` control can be configured with the following prope
 | deferredValidationTime | number | no | Control will start to validate after users stop typing for `deferredValidationTime` milliseconds. Default value is 200. |
 | listsToExclude | string[] | no | Defines list titles which should be excluded from the list picker control (list title or ID). |
 | filter | string | no | Filter list from OData query (takes precedence over Hidden and BaseTemplate Filters). |
-| onListsRetrieved | (lists: ISPList[]) => PromiseLike<ISPList[]> \| ISPList[] | no | Callback that is called before the dropdown is populated. |
+| onListsRetrieved | (lists: ISPList[]) => PromiseLike&lt;ISPList[]> \| ISPList[] | no | Callback that is called before the dropdown is populated. |
 | includeListTitleAndUrl | boolean | no | Specifies if the picker returns list id, title and url as an object instead on id. |
- contentTypeId | string | no | Specifies a content type ID , or a portion of one. If specified, all the lists presented in the control will have at least one content type beginning with the specified content type id. |
+| contentTypeId | string | no | Specifies a content type ID , or a portion of one. If specified, all the lists presented in the control will have at least one content type beginning with the specified content type id. |
 
 Interface `IPropertyFieldList`
 

@@ -10,7 +10,9 @@ More information to get started can be found documentation of this repository: [
 
 Version 4 requires SPFx 1.24.1 or later and React 18. SPFx, React, ReactDOM and
 React typings are peer dependencies supplied by the consuming project. Existing
-`@pnp/spfx-property-controls/lib/...` imports remain supported.
+`@pnp/spfx-property-controls/lib/...` imports remain supported. See
+[Migrating from v3 to v4](https://pnp.github.io/sp-dev-fx-property-controls/guides/migrate-from-v3/)
+for the upgrade steps.
 
 # Have issues or questions?
 

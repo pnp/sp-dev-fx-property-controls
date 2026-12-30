@@ -59,10 +59,10 @@ The `PropertyFieldViewPicker` control can be configured with the following prope
 | Property | Type | Required | Description |
 | ---- | ---- | ---- | ---- |
 | label | string | yes | Property field label displayed on top. |
-| listId | string | yes | The ID of the list or library you wish to select a view from. |
+| listId | string | no | The ID of the list or library you wish to select a view from. No views are listed until it is set. |
 | disabled | boolean | no | Specify if the control needs to be disabled. |
 | context | BaseComponentContext | yes | Context of the current web part. |
-| selectedView | string | no | Initial selected view of the control. |
+| selectedView | string \| string[] | no | Initial selected view of the control. |
 | orderBy | PropertyFieldViewPickerOrderBy | no | Specify the property on which you want to order the retrieve set of views. |
 | webAbsoluteUrl | string | no | Absolute Web Url of target site (user requires permissions) |
 | onPropertyChange | function | yes | Defines a onPropertyChange function to raise when the date gets changed. |
@@ -72,7 +72,7 @@ The `PropertyFieldViewPicker` control can be configured with the following prope
 | deferredValidationTime | number | no | Control will start to validate after users stop typing for `deferredValidationTime` milliseconds. Default value is 200. |
 | viewsToExclude | string[] | no | Defines views by which should be excluded from the view picker control. You can specify view titles or IDs |
 | filter | string | no | Filter views from OData query. |
-| onViewsRetrieved | (views: ISPView[]) => PromiseLike<ISPView[]> \| ISPView[] | no | Callback that is called before the dropdown is populated. |
+| onViewsRetrieved | (views: ISPView[]) => PromiseLike&lt;ISPView[]> \| ISPView[] | no | Callback that is called before the dropdown is populated. |
 
 
 Enum `PropertyFieldViewPickerOrderBy`
